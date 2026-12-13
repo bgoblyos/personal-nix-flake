@@ -18,6 +18,7 @@ in {
       config.flake.modules.homeManager."services/downloads-cleanup"
       config.flake.modules.homeManager."scripts/winboot"
       config.flake.modules.homeManager."scripts/scandoc"
+      config.flake.modules.homeManager."services/tv-audio"
       {
         targets.genericLinux.enable = true;
 

@@ -21,6 +21,12 @@
 
     flake-parts.url = "github:hercules-ci/flake-parts";
     import-tree.url = "github:denful/import-tree";
+
+    # Raspberry Pi bootloader, vendor kernel/firmware and RPi-optimised
+    # packages (Kodi + FFmpeg with hardware video decoding).
+    # Intentionally does NOT follow our nixpkgs: its binary cache is built
+    # against its own pinned (stable) nixpkgs, and the Pi uses that one.
+    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
   };
 
   outputs = inputs:

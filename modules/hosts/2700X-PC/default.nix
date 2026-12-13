@@ -21,6 +21,8 @@
       config.flake.modules.nixos.sdr
       config.flake.modules.nixos.steam
       config.flake.modules.nixos.steam-frame
+      config.flake.modules.nixos.aarch64-builder
+      config.flake.modules.nixos.lan-hosts
       {
         home-manager.useGlobalPkgs = true;
         home-manager.useUserPackages = true;
@@ -39,6 +41,7 @@
             config.flake.modules.homeManager.solaar
             config.flake.modules.homeManager.protonmail-bridge
             config.flake.modules.homeManager.libreoffice
+            config.flake.modules.homeManager."services/tv-audio"
             ({pkgs, ...}: {
               # Set up local secret
               local.secretsFile = ./secrets.yaml;
