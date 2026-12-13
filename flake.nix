@@ -26,7 +26,7 @@
     # packages (Kodi + FFmpeg with hardware video decoding).
     # Intentionally does NOT follow our nixpkgs: its binary cache is built
     # against its own pinned (stable) nixpkgs, and the Pi uses that one.
-    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/main";
+    nixos-raspberrypi.url = "github:nvmd/nixos-raspberrypi/develop";
   };
 
   outputs = inputs:
