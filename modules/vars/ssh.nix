@@ -19,8 +19,9 @@
   };
 
   config.vars.ssh.hostKeys = {
-    #"2700X-PC" = "";
+    "2700X-PC" = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPgu2jk4ncWv0gUNbExBTs5C2VQVfzJyHAOmcInDPN6h";
     "7900-PC" = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOFtOxFIFJGPS/4PgINn3jPJZh/UTGK3SVpb7kBmOnLO";
     #"flex" = "";
+    "pi4-tv" = "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIIPx6getWGFfCvYWbfpqhyS09rNgxIcQ/drW51lFepHe";
   };
 }
