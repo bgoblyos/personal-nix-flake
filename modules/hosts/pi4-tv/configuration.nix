@@ -110,7 +110,8 @@ in {
             ssid = "$WIFI_SSID";
           };
           wifi-security = {
-            key-mgmt = "wpa-psk";
+            # WPA3-SAE personal only
+            key-mgmt = "sae";
             psk = "$WIFI_PSK";
           };
           ipv4.method = "auto";

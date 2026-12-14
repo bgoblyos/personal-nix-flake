@@ -7,6 +7,7 @@ in {
       rpi.raspberry-pi-4.base
       rpi.raspberry-pi-4.display-vc4
       rpi.raspberry-pi-4.bluetooth
+      rpi.raspberry-pi-4.wireless
 
       # SD card layout (FIRMWARE + NIXOS_SD partitions, first boot resize).
       # Kept in the system config so the image can be rebuilt any time with
@@ -18,6 +19,9 @@ in {
     # filesystem tools, ZFS support). None of that is needed on a TV box,
     # and the ZFS kernel module would have to be compiled for the Pi kernel.
     disabledModules = [(modulesPath + "/profiles/base.nix")];
+
+    # Get the Pi OS network driver options
+    hardware.raspberry-pi.wireless.brcmfmac-options.enable = true;
 
     # config.txt, written to the firmware partition on every switch
     hardware.raspberry-pi.config.all = {
