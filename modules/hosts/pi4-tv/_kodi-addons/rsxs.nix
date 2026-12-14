@@ -54,8 +54,13 @@ in
 
       extraNativeBuildInputs = [pkg-config];
       extraBuildInputs = [bzip2 libGL];
-      # Kodi's GBM build renders with OpenGL ES; the add-ons must match
-      extraCMakeFlags = ["-DAPP_RENDER_SYSTEM=gles"];
+      extraCMakeFlags = [
+        # Kodi's GBM build renders with OpenGL ES; the add-ons must match
+        "-DAPP_RENDER_SYSTEM=gles"
+        # The bundled helper libraries (Implicit, Rgbhsl, rsMath) declare
+        # cmake_minimum_required(VERSION 3.0), which CMake 4 refuses
+        "-DCMAKE_POLICY_VERSION_MINIMUM=3.5"
+      ];
 
       # The builder links the shared library next to addon.xml only for
       # `namespace`; do it for every screensaver in the package
