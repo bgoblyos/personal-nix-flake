@@ -133,7 +133,8 @@ class JsonRpc:
     """
 
     def __init__(self, port: int) -> None:
-        self.sock = socket.create_connection(("127.0.0.1", port), timeout=10)
+        # "localhost" tries both ::1 and 127.0.0.1, whichever Kodi bound
+        self.sock = socket.create_connection(("localhost", port), timeout=10)
         self.decoder = json.JSONDecoder()
         self.buffer = ""
         self.next_id = 0

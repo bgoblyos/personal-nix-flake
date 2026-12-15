@@ -108,6 +108,10 @@
     };
 
     config = lib.mkIf cfg.enable {
+      # Mesa's GPU drivers (EGL/GBM, /run/opengl-driver). Desktop setups get
+      # this implicitly; without it Kodi cannot open the display at all.
+      hardware.graphics.enable = true;
+
       users.users.${cfg.user} = {
         isNormalUser = true;
         inherit (cfg) uid;
@@ -202,11 +206,16 @@
         after = ["kodi.service"];
         bindsTo = ["kodi.service"];
         wantedBy = ["kodi.service"];
+        # Keep retrying while Kodi runs (e.g. a slow first start); BindsTo
+        # stops the retries when Kodi stops
+        unitConfig.StartLimitIntervalSec = 0;
         serviceConfig = {
           Type = "oneshot";
           RemainAfterExit = true;
           User = cfg.user;
           ExecStart = "${declareTool} apply --spec ${spec}";
+          Restart = "on-failure";
+          RestartSec = 30;
         };
       };
 
