@@ -32,9 +32,9 @@ in {
         value = true;
       };
 
-      # 512 MiB of contiguous memory for the GPU and the video decoders, as
+      # 384 MiB of contiguous memory for the GPU and the video decoders, as
       # LibreELEC uses for 4K. (Drop to cma-256 on a 1 GB Pi.)
-      dt-overlays.vc4-kms-v3d.params.cma-512.enable = true;
+      dt-overlays.vc4-kms-v3d.params.cma-384.enable = true;
     };
 
     # Quiet console: Kodi owns tty1 anyway
