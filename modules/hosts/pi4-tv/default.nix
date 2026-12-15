@@ -17,6 +17,7 @@ in {
       nixos."pi4-tv/configuration"
       nixos."pi4-tv/audio"
       nixos."pi4-tv/kodi"
+      nixos."pi4-tv/wireguard"
 
       nixos.kodi-kiosk
       nixos.sd-card-wear

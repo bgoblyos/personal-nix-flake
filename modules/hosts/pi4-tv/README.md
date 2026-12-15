@@ -25,6 +25,9 @@ so the kernel, firmware and Kodi come from its binary cache.
    wifi_ssid: ...
    wifi_psk: ...
    kodi_web_password: ...   # Kore and the web interface log in as "kodi"
+   wireguard_endpoint: home.example.org:51820   # router's address and port
+   wireguard_private_key: ...                   # the Pi's WireGuard key
+   wireguard_preshared_key: ...
    ```
 
 3. **SSH host key, generated up front** so it can go into
