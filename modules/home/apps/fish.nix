@@ -46,6 +46,7 @@
         rm = "rm -Iv";
         man = "batman";
         o = "xdg-open";
+		pbat = "bat --plain"
       };
 
       # Source Nix environment if it's not done already
