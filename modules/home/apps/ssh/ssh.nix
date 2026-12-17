@@ -4,6 +4,12 @@
     lib,
     ...
   }: {
+    # Decrypt common
+    sops.secrets.ssh-common-hosts = {
+      sopsFile = ./common-hosts;
+      format = "binary";
+    };
+
     programs.ssh = {
       enable = true;
 
@@ -14,8 +20,12 @@
       package = lib.mkDefault null;
 
       # Include legacy config
-      includes = ["~/.ssh/config.legacy"];
+      includes = [
+        "~/.ssh/config.legacy"
+        config.sops.secrets.ssh-common-hosts.path
+      ];
 
+      # Settings shared between all hosts
       settings = {
         # Red Pitaya STEMlab 125-14 Gen 1
         rp-f0fa9c = {
