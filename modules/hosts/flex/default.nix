@@ -15,7 +15,7 @@ in {
       config.flake.modules.homeManager."suites/julia"
       config.flake.modules.homeManager."services/downloads-cleanup"
       config.flake.modules.homeManager.solaar
-      #config.flake.modules.homeManager."services/tv-audio"
+      config.flake.modules.homeManager.ssh
       {
         targets.genericLinux.enable = true;
 

@@ -42,6 +42,7 @@
             config.flake.modules.homeManager.protonmail-bridge
             config.flake.modules.homeManager.libreoffice
             config.flake.modules.homeManager."services/tv-audio"
+            config.flake.modules.homeManager.ssh
             ({pkgs, ...}: {
               # Set up local secret
               local.secretsFile = ./secrets.yaml;
