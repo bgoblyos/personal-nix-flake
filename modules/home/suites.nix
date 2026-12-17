@@ -10,6 +10,7 @@ in {
       "starship"
       "git"
       "gpg"
+      "ssh"
       "nh"
       "scripts/nix-sync"
       "scripts/dirty"
