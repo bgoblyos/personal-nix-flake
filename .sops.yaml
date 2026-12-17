@@ -6,15 +6,15 @@ keys:
 
 creation_rules:
   # Host-specific secrets
-  - path_regex: modules/hosts/flex/secrets\.yaml$
+  - path_regex: modules/hosts/flex/(secrets\.yaml|ssh-hosts)$
     key_groups:
       - age:
           - *flex
-  - path_regex: modules/hosts/7900-PC/secrets\.yaml$
+  - path_regex: modules/hosts/7900-PC/(secrets\.yaml|ssh-hosts)$
     key_groups:
       - age:
           - *7900-PC
-  - path_regex: modules/hosts/2700X-PC/secrets\.yaml$
+  - path_regex: modules/hosts/2700X-PC/(secrets\.yaml|ssh-hosts)$
     key_groups:
       - age:
           - *2700X-PC
