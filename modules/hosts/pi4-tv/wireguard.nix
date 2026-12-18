@@ -5,14 +5,17 @@
     lib,
     ...
   }: let
-    # Public key of the WireGuard server on the home router. Not a secret,
-    # but needed to identify the peer.
-    # TODO: replace with the output of `wg show <interface> public-key` on the router
-    serverPublicKey = "REPLACE-WITH-THE-HOME-SERVER-PUBLIC-KEY";
+    # Public key of the WireGuard server on the home router.
+    serverPublicKey = "T7YINj6yN2nfWCyRRC2cAjtX6cc1DbYILey/vJ9eBAY=";
 
     # Tunnel address of the Pi, and what it may reach through the tunnel
     tunnelAddress = "192.168.151.3/32";
-    allowedIPs = ["192.168.52.2/32"]; # media server
+
+    allowedIPs = [
+      "192.168.151.1/32" # router
+      "192.168.151.3/32" # self
+      "192.168.52.2/32" # media server
+    ];
   in {
     assertions = [
       {
