@@ -47,6 +47,9 @@
               # Set up local secret
               local.secretsFile = ./secrets.yaml;
 
+              # Custom host-specific SSH config
+              local.sshHostsFile = ./ssh-hosts;
+
               home = {
                 sessionVariables = {
                   NH_FLAKE = "/etc/nixos";
