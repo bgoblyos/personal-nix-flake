@@ -7,8 +7,9 @@ the NixOS configuration and leaves everything else changed in the GUI alone.
 Subcommands:
 
 seed   Runs before Kodi starts. Writes the declared settings into
-       guisettings.xml and the per-add-on settings.xml files, and points
-       Kodi's cache directories at a RAM-backed location.
+       guisettings.xml, the per-add-on settings.xml files and the peripheral
+       (e.g. CEC adapter) settings files, and points Kodi's cache directories
+       at a RAM-backed location.
 apply  Runs once Kodi is up. Enables the declared add-ons (Kodi disables
        add-ons it did not install itself) and re-applies the declared
        settings over JSON-RPC. This second pass is what makes settings that
@@ -65,6 +66,36 @@ def update_settings_file(path: Path, values: dict) -> None:
         element.attrib.pop("default", None)
         element.text = to_kodi_text(value)
 
+    write_xml(root, path)
+
+
+def update_peripheral_file(path: Path, values: dict) -> None:
+    """Set the given ids in a Kodi peripheral settings file.
+
+    These files (userdata/peripheral_data/) differ from the other settings
+    files: each value is a `value` attribute, and booleans are stored as 1/0.
+    Entries that are not mentioned in `values` are kept as they are.
+    """
+    try:
+        root = ET.parse(path).getroot()
+    except ET.ParseError:
+        # Kodi writes these files with defaults when it detects the device,
+        # so a broken one is best left for Kodi to recreate
+        log(f"{path} is not valid XML, leaving it to Kodi")
+        return
+
+    existing = {element.get("id"): element for element in root.findall("setting")}
+    for setting_id, value in values.items():
+        element = existing.get(setting_id)
+        if element is None:
+            element = ET.SubElement(root, "setting", id=setting_id)
+        element.set("value", str(int(value)) if isinstance(value, bool) else str(value))
+
+    write_xml(root, path)
+
+
+def write_xml(root: ET.Element, path: Path) -> None:
+    """Write an XML document, replacing the old file only once complete."""
     tree = ET.ElementTree(root)
     ET.indent(tree, space="    ")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -123,6 +154,19 @@ def seed(args: argparse.Namespace, spec: dict) -> None:
         path = userdata / "addon_data" / addon_id / "settings.xml"
         update_settings_file(path, addon_settings)
         log(f"applied {len(addon_settings)} settings for {addon_id}")
+
+    # Peripheral settings files are named after the bus, the device's IDs and
+    # its name (e.g. cec_<vendor>_<product>_CEC_Adapter.xml), so match on the
+    # bus. Kodi writes the file the first time it detects the device; until
+    # then there is nothing to update and the settings apply from the next
+    # start.
+    for bus, bus_settings in spec["peripheralSettings"].items():
+        paths = sorted((userdata / "peripheral_data").glob(f"{bus}_*.xml"))
+        if not paths:
+            log(f"no {bus} peripheral settings file yet, applying from the next start")
+        for path in paths:
+            update_peripheral_file(path, bus_settings)
+            log(f"applied {len(bus_settings)} settings to {path.name}")
 
 
 class JsonRpc:

@@ -61,6 +61,26 @@
 
         "screensaver.mode" = "screensaver.rsxs.flux";
         "screensaver.time" = 5;
+        # Switch the display off after 20 idle minutes, which also ends the
+        # screensaver (otherwise Flux keeps a CPU core busy all night)
+        "powermanagement.displaysoff" = 20;
+
+        # Start in the Videos window ("Files" is one step in)
+        "lookandfeel.startupwindow" = 10025; # WINDOW_VIDEO_NAV
+      };
+
+      # HDMI-CEC adapter. Enum options take the number of their label in
+      # Kodi's strings.po.
+      peripheralSettings.cec = {
+        # When the TV goes to standby: stop playback. The default, Suspend,
+        # does nothing on a Pi, so videos and the screensaver kept running.
+        standby_pc_on_tv_standby = 36044; # "Stop Playback"
+        # Don't switch the TV on when the screensaver ends (e.g. when Kore
+        # connects or a notification pops up). Kodi still wakes the TV when
+        # it starts and when playback starts from elsewhere, as part of
+        # switching the TV to its input (activate_source); wake_devices
+        # makes no difference while that is on.
+        cec_wake_screensaver = false;
       };
 
       secretSettings."services.webserverpassword" = config.sops.secrets.kodi_web_password.path;

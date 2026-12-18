@@ -22,7 +22,7 @@
 
     # Everything the helper script needs to know, generated from the options
     spec = pkgs.writeText "kodi-declare.json" (builtins.toJSON {
-      inherit (cfg) settings secretSettings addonSettings enableAddons;
+      inherit (cfg) settings secretSettings addonSettings peripheralSettings enableAddons;
       jsonrpcPort = 9090;
     });
 
@@ -78,6 +78,20 @@
         type = lib.types.attrsOf (lib.types.attrsOf settingValue);
         default = {};
         description = "Add-on settings, keyed by add-on id, enforced on every start.";
+      };
+
+      peripheralSettings = lib.mkOption {
+        type = lib.types.attrsOf (lib.types.attrsOf settingValue);
+        default = {};
+        example = {cec.cec_wake_screensaver = false;};
+        description = ''
+          Peripheral settings (system/peripherals.xml ids), keyed by bus, e.g.
+          `cec` for the HDMI-CEC adapter. Applied on every start to each
+          `userdata/peripheral_data/<bus>_*.xml` file Kodi has written; enum
+          options take the number of their label. Kodi creates the file when
+          it first detects the device, so on a fresh install the values apply
+          from the second start.
+        '';
       };
 
       enableAddons = lib.mkOption {
