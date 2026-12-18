@@ -45,8 +45,10 @@
         # Render the GUI at 1080p on the 4K output: smooth on the Pi's GPU,
         # while videos still play at the TV's full resolution
         "videoscreen.limitguisize" = 3;
-        # Match the TV's refresh rate to the video on start/stop (24p films)
-        "videoplayer.adjustrefreshrate" = 2;
+
+        # Off: switching display modes at playback start fails a CMA
+        # allocation on this kernel/firmware and crashes Kodi
+        "videoplayer.adjustrefreshrate" = 0;
 
         "screensaver.mode" = "screensaver.rsxs.flux";
         "screensaver.time" = 5;
