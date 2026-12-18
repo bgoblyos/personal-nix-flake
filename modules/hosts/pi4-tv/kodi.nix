@@ -50,6 +50,15 @@
         # allocation on this kernel/firmware and crashes Kodi
         "videoplayer.adjustrefreshrate" = 0;
 
+        # Video through the Pi's hardware decoders (DRM PRIME), with the
+        # decoded frames shown directly on a display plane. The default
+        # (software decoding, frames drawn by the GPU via EGL) crashed with
+        # a V3D MMU fault. These are hidden settings in Kodi's settings
+        # files; they are seeded into guisettings.xml before Kodi starts.
+        "videoplayer.useprimedecoder" = true;
+        "videoplayer.useprimedecoderforhw" = true;
+        "videoplayer.useprimerenderer" = 0; # 0 = Direct To Plane, 1 = EGL
+
         "screensaver.mode" = "screensaver.rsxs.flux";
         "screensaver.time" = 5;
       };
