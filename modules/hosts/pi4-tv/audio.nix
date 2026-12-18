@@ -14,21 +14,38 @@
       pulse.enable = true;
 
       wireplumber.extraConfig = {
-        # The speakers hang off the headphone jack and the TV has no audio of
-        # its own, so hide the HDMI outputs: the jack becomes the only sink
+        # The speakers hang off the headphone jack, so hide the HDMI outputs
+        # and make the jack the default sink
         "50-pi-outputs" = {
           "monitor.alsa.rules" = [
             {
-              matches = [{"alsa.card_name" = "~vc4-hdmi.*";}];
+              # HDMI audio devices: alsa_card.platform-fef00700.hdmi and the
+              # second port's counterpart
+              matches = [{"device.name" = "~alsa_card.*hdmi.*";}];
               actions.update-props."device.disabled" = true;
             }
             {
-              # Keep the jack open: the analogue output pops whenever the
-              # sink is suspended and resumed
-              matches = [{"node.name" = "~alsa_output.*";}];
-              actions.update-props."session.suspend-timeout-seconds" = 0;
+              # The 3.5 mm jack (bcm2835 audio, reached through the firmware
+              # mailbox): alsa_output.platform-fe00b840.mailbox.stereo-fallback
+              matches = [{"node.name" = "~alsa_output.*mailbox.*";}];
+              actions.update-props = {
+                # Preferred over any other output, should one ever appear
+                "priority.session" = 2000;
+                "priority.driver" = 2000;
+                # Keep it open: the analogue output pops whenever the sink
+                # is suspended and resumed
+                "session.suspend-timeout-seconds" = 0;
+              };
             }
           ];
+        };
+
+        # New outputs start at full volume instead of WirePlumber's 40%
+        # (-24 dB). The listening volume is set on the speakers' amplifier,
+        # which also gives the best signal-to-noise ratio from the jack.
+        # Volumes already saved for an output are kept.
+        "50-default-volume" = {
+          "wireplumber.settings"."device.routes.default-sink-volume" = 1.0;
         };
 
         # Bluetooth speaker mode. Only the A2DP sink role: no headset/call
@@ -69,6 +86,9 @@
             "source.port" = rtpPort;
             # Accept whichever machine is currently sending
             "sess.ignore-ssrc" = true;
+            # Pause the stream while nothing is received, instead of keeping
+            # it (and the output it is linked to) running all the time
+            "stream.may-pause" = true;
             "sess.latency.msec" = 100;
             "audio.format" = "S16BE";
             "audio.rate" = 48000;

@@ -50,9 +50,11 @@
 
       extraArgs = lib.mkOption {
         type = lib.types.listOf lib.types.str;
-        # Play through PipeWire's PulseAudio server, so Kodi shares the sound
-        # card with Bluetooth and network audio instead of locking it
-        default = ["--audio-backend=pulseaudio"];
+        # Play through PipeWire, so Kodi shares the sound card with Bluetooth
+        # and network audio instead of locking it. Kodi's native PipeWire
+        # backend: through the PulseAudio compatibility layer, Kodi's audio
+        # engine got stuck when switching audio tracks.
+        default = ["--audio-backend=pipewire"];
         description = "Extra command line arguments for Kodi.";
       };
 
