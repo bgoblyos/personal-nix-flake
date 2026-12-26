@@ -28,6 +28,7 @@ in {
         };
 
         local.secretsFile = ./secrets.yaml;
+        local.sshHostsFile = ./ssh-hosts;
       }
     ];
   };
