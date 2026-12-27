@@ -16,6 +16,7 @@
         ruff # Python formatter/linter
         julia # Julia runtime (for JuliaFormatter)
         jq # JSON formatter
+        verible # Verilog/SystemVerilog formatter
       ];
 
       plugins = with pkgs.vimPlugins; [
@@ -76,6 +77,8 @@
                  python = { "ruff_format" },
                  julia = { "juliaformatter" },
                  json = { "jq" },
+                 verilog = { "verible" },
+                 systemverilog = { "verible" },
               },
               format_on_save = {
                 timeout_ms = 3000,
@@ -86,6 +89,20 @@
                   command = "julia-formatter",
                   args = { "$FILENAME" },
                   stdin = false,
+                },
+                verible = {
+                  prepend_args = {
+                    -- Report syntax errors instead of silently skipping the file
+                    "--failsafe_success=false",
+                    -- Indent ports and parameters by 2 spaces, not 4
+                    "--port_declarations_indentation=indent",
+                    "--formal_parameters_indentation=indent",
+                    "--named_port_indentation=indent",
+                    "--named_parameter_indentation=indent",
+                    -- Keep hand-aligned columns in port lists and case items
+                    "--port_declarations_alignment=preserve",
+                    "--case_items_alignment=preserve",
+                  },
                 },
               },
             })
@@ -99,6 +116,12 @@
         vim.opt.shiftwidth = 4
         vim.opt.number = true
         vim.opt.relativenumber = true
+
+        -- Neovim guesses the language of .v files from their content (Verilog, V or Coq)
+        -- and doesn't recognise .vh, so set both explicitly
+        vim.filetype.add({
+          extension = { v = "verilog", vh = "verilog" },
+        })
       '';
     };
   };
