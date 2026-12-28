@@ -1,9 +1,5 @@
 {
-  flake.modules.homeManager.nvim = {
-    config,
-    pkgs,
-    ...
-  }: {
+  flake.modules.homeManager.nvim = {pkgs, ...}: {
     programs.neovim = {
       enable = true;
       defaultEditor = true;
@@ -14,9 +10,11 @@
         alejandra # Nix formatter
         clang-tools # C/C++ (clang-format)
         ruff # Python formatter/linter
-        julia # Julia runtime (for JuliaFormatter)
         jq # JSON formatter
         verible # Verilog/SystemVerilog formatter
+        slang-server # langauge server for (System)Verilog
+        ty # Python language server
+        nixd # Nix language server
       ];
 
       plugins = with pkgs.vimPlugins; [
@@ -75,7 +73,6 @@
                  fish = { "fish_indent" },
                  c = { "clang_format" },
                  python = { "ruff_format" },
-                 julia = { "juliaformatter" },
                  json = { "jq" },
                  verilog = { "verible" },
                  systemverilog = { "verible" },
@@ -85,11 +82,6 @@
                 lsp_format = "fallback",
               },
               formatters = {
-                juliaformatter = {
-                  command = "julia-formatter",
-                  args = { "$FILENAME" },
-                  stdin = false,
-                },
                 verible = {
                   prepend_args = {
                     -- Report syntax errors instead of silently skipping the file
@@ -108,6 +100,20 @@
             })
           '';
         }
+
+        nvim-lspconfig
+        slang-server-nvim
+
+        {
+          plugin = blink-cmp;
+          type = "lua";
+          config = ''
+            require("blink.cmp").setup({
+              -- Show the documentation of the selected item, e.g. a module's port list
+              completion = { documentation = { auto_show = true } },
+            })
+          '';
+        }
       ];
 
       # Global options & theme
@@ -116,6 +122,24 @@
         vim.opt.shiftwidth = 4
         vim.opt.number = true
         vim.opt.relativenumber = true
+
+        -- Take packages and options from the flake that nh uses
+        local flake = '(builtins.getFlake (builtins.getEnv "NH_FLAKE"))'
+        vim.lsp.config("nixd", {
+          settings = {
+            nixd = {
+              nixpkgs = { expr = "import " .. flake .. ".inputs.nixpkgs { }" },
+              options = {
+                nixos = { expr = flake .. '.nixosConfigurations."2700X-PC".options' },
+                ["home-manager"] = { expr = flake .. '.homeConfigurations."bence@7900-PC".options' },
+              },
+            },
+          },
+        })
+
+        vim.lsp.enable({ "slang_server", "clangd", "ty", "ruff", "nixd" })
+
+        vim.diagnostic.config({ virtual_text = true }) -- show messages next to the code
 
         -- Neovim guesses the language of .v files from their content (Verilog, V or Coq)
         -- and doesn't recognise .vh, so set both explicitly
